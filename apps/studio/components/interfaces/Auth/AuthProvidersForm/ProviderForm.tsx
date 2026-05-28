@@ -38,6 +38,7 @@ import { useAsyncCheckPermissions } from '@/hooks/misc/useCheckPermissions'
 import { useSelectedOrganizationQuery } from '@/hooks/misc/useSelectedOrganization'
 import { useStaticEffectEvent } from '@/hooks/useStaticEffectEvent'
 import {
+  isSmsTemplateConfigKey,
   normalizeSmsTemplateFieldsInPayload,
   normalizeSmsTemplateNewlines,
 } from '@/lib/auth-sms-template'
@@ -107,7 +108,7 @@ export const ProviderForm = ({ config, provider, isActive }: ProviderFormProps) 
             values[key] = !(config as any)[key]
           } else {
             const configValue = (config as any)[key]
-            if (key === 'SMS_TEMPLATE' && typeof configValue === 'string') {
+            if (isSmsTemplateConfigKey(key) && typeof configValue === 'string') {
               values[key] = normalizeSmsTemplateNewlines(configValue)
             } else {
               values[key] = configValue
